@@ -44,7 +44,7 @@ internal static class StartupPatches
                 il.Emit(OpCodes.Ldstr, "steam");
                 il.Emit(OpCodes.Ret);
             })),
-        new("Links stay inside the app", true, patch =>
+        new("Links stay inside the app", false, patch =>
         {
             var methods = new[] { "MegaCrit.Sts2.Core.Platform.Steam.SteamPlatformUtilStrategy", "MegaCrit.Sts2.Core.Platform.Null.NullPlatformUtilStrategy" }
                 .Select(type => patch.Method(type, "OpenUrl")).ToArray();
