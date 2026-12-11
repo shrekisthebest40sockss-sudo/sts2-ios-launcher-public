@@ -23,10 +23,9 @@ jobs:
   build:
     # macOS 27 on Apple silicon. Each xcode-N image holds the Xcode N releases. tools/dependencies.json
     # names the one this checkout supports, and setup stops if DEVELOPER_DIR selects another.
-    runs-on: xcode-27
+    runs-on: macos-latest
     timeout-minutes: 90
     env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
       # One bundle id per fork, so an update through AltStore or SideStore keeps the sign-in and the game.
       # Sideloaders may still change it to suit a free Apple ID; the app works under any id.
       BUNDLE_ID: io.github.${{ github.repository_owner }}.sts2mobile
